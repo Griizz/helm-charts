@@ -18,6 +18,10 @@ spec:
     - name: {{ .Chart.Name }}
       image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
       imagePullPolicy: {{ .Values.image.pullPolicy }}
+      env:
+        {{- if .Values.extraEnv }}
+          {{- .Values.extraEnv | toYaml | nindent 10 }}
+        {{- end }}
       securityContext:
         {{- toYaml .Values.securityContext | nindent 8 }}
       command:

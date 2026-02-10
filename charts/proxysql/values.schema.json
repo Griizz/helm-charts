@@ -95,6 +95,15 @@
       "title": "imagePullSecrets",
       "type": "array"
     },
+    "extraEnv": {
+      "description": "additional environment variables to be added to the pods",
+      "items": {
+        "required": []
+      },
+      "required": [],
+      "title": "extraEnv",
+      "type": "array"
+    },
     "ingress": {
       "properties": {
         "annotations": {
@@ -797,6 +806,7 @@
     "fullnameOverride",
     "image",
     "imagePullSecrets",
+    "extraEnv",
     "replicaCount",
     "revisionHistoryLimit",
     "serviceAccount",
